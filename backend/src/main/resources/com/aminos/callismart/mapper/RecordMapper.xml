@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aminos.callismart.mapper.RecordMapper">
+    <select id="list" resultType="com.aminos.callismart.pojo.Record">
+        select *
+        from practicerecord
+        <where>
+            userid=#{id}
+            <if test="font!=null">
+                and font=#{font}
+            </if>
+            <if test="word!=null and word!=''">
+                and word=#{word}
+            </if>
+            <if test="begin!=null and end!=null">
+                and loadtime between #{begin} and #{end}
+            </if>
+        </where>
+        order by loadtime desc
+    </select>
+</mapper>

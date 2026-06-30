@@ -1,0 +1,9 @@
+backend/target/
+frontend/node_modules/
+frontend/dist/
+algorithm/.venv/
+algorithm/.work/
+algorithm/__pycache__/
+*.pyc
+*.log
+.idea/
